@@ -1,55 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-            <link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-            <link rel="stylesheet" href="style.css">
-    </head>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <body>
-            <div id="vanta-canvas"></div>div>
+<body>
+    <div id="vanta-canvas"></div>
 
-            <div id="content">
-                        <div class="logo">Natethaniel</div>div>
-            </div>div>
+    <div id="content">
+        <div class="logo">Natethaniel</div>
+    </div>
 
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-            <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
 
-            <script>
-                        VANTA.FOG({
-                                        el: "#vanta-canvas",
-                                        mouseControls: true,
-                                        touchControls: true,
-                                        gyroControls: false,
-                                        minHeight: 200.00,
-                                        minWidth: 200.00,
-                                        highlightColor: 0xffef00, // Canary Yellow
-                                        midtoneColor: 0xffffff, // White
-                                        lowlightColor: 0x0094c8, // Olympic Blue
-                                        baseColor: 0x0094c8, // Olympic Blue
-                                        blurFactor: 0.6
-                        })
+    <script>
+        VANTA.FOG({
+            el: "#vanta-canvas",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            highlightColor: 0xffef00,
+            midtoneColor: 0xffffff,
+            lowlightColor: 0x0094c8,
+            baseColor: 0x0094c8,
+            blurFactor: 0.6
+        })
 
-                        // Randomize the fog highlight animation duration
-                        function randomizeFogDuration() {
-                                        const logo = document.querySelector('.logo');
-                                        const min = 1.5;
-                                        const max = 6;
-                                        const duration = (Math.random() * (max - min) + min).toFixed(2);
-                                        logo.style.setProperty('--fog-duration', duration + 's');
-                                        // Schedule the next randomization at a random interval (2-8 seconds)
-                                        const nextChange = (Math.random() * 6000 + 2000);
-                                        setTimeout(randomizeFogDuration, nextChange);
-                        }
+        function randomizeFogDuration() {
+            const logo = document.querySelector('.logo');
+            const min = 1.5;
+            const max = 6;
+            const duration = (Math.random() * (max - min) + min).toFixed(2);
+            logo.style.setProperty('--fog-duration', duration + 's');
+            const nextChange = (Math.random() * 6000 + 2000);
+            setTimeout(randomizeFogDuration, nextChange);
+        }
 
-                        randomizeFogDuration();
-            </script>
-    </body>
+        randomizeFogDuration();
+    </script>
+</body>
 
-</html>html>
-            </script>
-    </body>
-    </head>
+</html>
